@@ -1,0 +1,44 @@
+{
+  "suite": "local_bridge_finance_smoke",
+  "synthetic_only": true,
+  "passed": true,
+  "checks": [
+    {
+      "check": "default_lab_toggle_disabled",
+      "passed": true
+    },
+    {
+      "check": "bridge_creates_payment",
+      "passed": true
+    },
+    {
+      "check": "bridge_submits_payment",
+      "passed": true
+    },
+    {
+      "check": "bridge_rejects_payload_identity",
+      "passed": true
+    },
+    {
+      "check": "requester_cannot_approve_via_bridge",
+      "passed": true
+    },
+    {
+      "check": "bob_approves",
+      "passed": true
+    },
+    {
+      "check": "carol_approves",
+      "passed": true
+    },
+    {
+      "check": "execution_is_simulated",
+      "passed": true
+    },
+    {
+      "check": "audit_records_execution",
+      "passed": true
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "synthetic_only": true,
+  "passed": false,
+  "results": [],
+  "error": "comparison requires --allow-vulnerable"
+}

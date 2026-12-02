@@ -1,0 +1,6 @@
+{
+  "name": "finops-local-frontend",
+  "private": true,
+  "scripts": {"test": "node test-interface.cjs", "test:browser": "node test-browser.cjs"},
+  "devDependencies": {"jsdom": "^26.1.0", "playwright": "^1.65.2"}
+}

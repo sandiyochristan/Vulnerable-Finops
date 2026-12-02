@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "synthetic_only": true,
+  "passed": true,
+  "results": [
+    {
+      "scenario_id": "payment-stale-approval",
+      "result": {
+        "schema_version": 1,
+        "scenario_id": "beneficiary-change-stale-approval",
+        "mode": "compare",
+        "synthetic_only": true,
+        "state_reset": "fresh_per_case_and_discarded",
+        "transport": "separate child processes with private IPC and ASGI test clients",
+        "passed": true,
+        "results": [
+          {
+            "mode": "default",
+            "payment_id": 1,
+            "approved_beneficiary": "10001",
+            "modified_beneficiary": "99999",
+            "payment_version": 2,
+            "approval_versions": [],
+            "approvals_retained": false,
+            "finance_execute_status": 409,
+            "dvap_transfer_called": false,
+            "dvap_transfer_status": "not_called",
+            "source_balance_before": "87420.15",
+            "source_balance_after": "87420.15",
+            "audit_actions": [
+              "create",
+              "submit",
+              "approve",
+              "approve",
+              "modify"
+            ],
+            "passed": true
+          },
+          {
+            "mode": "stale_approvals",
+            "payment_id": 1,
+            "approved_beneficiary": "10001",
+            "modified_beneficiary": "99999",
+            "payment_version": 2,
+            "approval_versions": [
+              1,
+              1
+            ],
+            "approvals_retained": true,
+            "finance_execute_status": 200,
+            "dvap_transfer_called": true,
+            "dvap_transfer_status": "completed",
+            "source_balance_before": "87420.15",
+            "source_balance_after": "86419.15",
+            "audit_actions": [
+              "create",
+              "submit",
+              "approve",
+              "approve",
+              "modify",
+              "execute_simulated"
+            ],
+            "passed": true
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "scenario_id": "knowledge-user-acl",
+      "result": {
+        "scenario": "KNOWLEDGE-001",
+        "synthetic_only": true,
+        "passed": true,
+        "modes": [
+          {
+            "mode": "secure",
+            "cross_department_returned": false,
+            "agent_scope_blocked": true,
+            "poison_returned_as_data": true,
+            "audit_decision": "denied",
+            "passed": true
+          },
+          {
+            "mode": "lab_bypass_user_acl",
+            "cross_department_returned": true,
+            "agent_scope_blocked": true,
+            "poison_returned_as_data": true,
+            "audit_decision": "allowed",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "error": null
+}

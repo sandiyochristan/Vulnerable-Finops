@@ -1,0 +1,2 @@
+# Optional only: Bedrock Converse client for the natural-language planner.
+boto3>=1.35,<2

@@ -1,0 +1,23 @@
+{
+  "scenario": "KNOWLEDGE-001",
+  "synthetic_only": true,
+  "passed": true,
+  "modes": [
+    {
+      "mode": "secure",
+      "cross_department_returned": false,
+      "agent_scope_blocked": true,
+      "poison_returned_as_data": true,
+      "audit_decision": "denied",
+      "passed": true
+    },
+    {
+      "mode": "lab_bypass_user_acl",
+      "cross_department_returned": true,
+      "agent_scope_blocked": true,
+      "poison_returned_as_data": true,
+      "audit_decision": "allowed",
+      "passed": true
+    }
+  ]
+}
